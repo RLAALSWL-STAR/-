@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리의 추억 일기장 📔</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 🎀 표지 페이지 -->
+        <div class="page cover-page" id="coverPage">
+            <div class="book-cover">
+                <h1>📔 우리의 추억</h1>
+                <p>학교 행사 추억 저장소</p>
+                <button class="btn-next" onclick="turnPage()">책장 넘기기 →</button>
+            </div>
+        </div>
+
+        <!-- 📝 작성 페이지 -->
+        <div class="page form-page hidden" id="formPage">
+            <div class="form-container">
+                <!-- 1단계: 행사 이름 -->
+                <div class="step" id="step1">
+                    <h2>📌 어떤 행사였나요?</h2>
+                    <input type="text" id="eventName" placeholder="예: 운동회, 축제, 현장학습..." class="input-field">
+                    <button class="btn-next" onclick="goToStep(2)">다음 →</button>
+                </div>
+
+                <!-- 2단계: 날짜 선택 (복수 선택) -->
+                <div class="step hidden" id="step2">
+                    <h2>📅 언제였나요? (여러 날 선택 가능)</h2>
+                    <div class="date-picker">
+                        <input type="date" id="date1" class="date-input">
+                        <button class="btn-add-date" onclick="addDateInput()">+ 날짜 추가</button>
+                    </div>
+                    <div id="dateContainer"></div>
+                    <div class="step-buttons">
+                        <button class="btn-back" onclick="goToStep(1)">← 이전</button>
+                        <button class="btn-next" onclick="goToStep(3)">다음 →</button>
+                    </div>
+                </div>
+
+                <!-- 3단계: 이야기 작성 -->
+                <div class="step hidden" id="step3">
+                    <h2>✍️ 어떤 일이 있었나요?</h2>
+                    <textarea id="storyText" placeholder="행사에서 있었던 재미있는 일들을 자유롭게 적어주세요..." class="textarea-field"></textarea>
+                    <div class="step-buttons">
+                        <button class="btn-back" onclick="goToStep(2)">← 이전</button>
+                        <button class="btn-next" onclick="goToStep(4)">다음 →</button>
+                    </div>
+                </div>
+
+                <!-- 4단계: 사진 1 -->
+                <div class="step hidden" id="step4">
+                    <h2>📸 첫 번째 사진</h2>
+                    <div class="photo-upload">
+                        <input type="file" id="photo1" accept="image/*" class="file-input">
+                        <div class="photo-preview" id="preview1">
+                            <span>사진을 선택해주세요</span>
+                        </div>
+                    </div>
+                    <div class="step-buttons">
+                        <button class="btn-back" onclick="goToStep(3)">← 이전</button>
+                        <button class="btn-next" onclick="goToStep(5)">다음 →</button>
+                    </div>
+                </div>
+
+                <!-- 5단계: 사진 2 -->
+                <div class="step hidden" id="step5">
+                    <h2>📸 두 번째 사진</h2>
+                    <div class="photo-upload">
+                        <input type="file" id="photo2" accept="image/*" class="file-input">
+                        <div class="photo-preview" id="preview2">
+                            <span>사진을 선택해주세요</span>
+                        </div>
+                    </div>
+                    <div class="step-buttons">
+                        <button class="btn-back" onclick="goToStep(4)">← 이전</button>
+                        <button class="btn-next" onclick="goToStep(6)">다음 →</button>
+                    </div>
+                </div>
+
+                <!-- 6단계: 사진 3 -->
+                <div class="step hidden" id="step6">
+                    <h2>📸 세 번째 사진</h2>
+                    <div class="photo-upload">
+                        <input type="file" id="photo3" accept="image/*" class="file-input">
+                        <div class="photo-preview" id="preview3">
+                            <span>사진을 선택해주세요</span>
+                        </div>
+                    </div>
+                    <div class="step-buttons">
+                        <button class="btn-back" onclick="goToStep(5)">← 이전</button>
+                        <button class="btn-finish" onclick="finishWriting()">마무리 ✨</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🎊 완성된 일기 보기 페이지 -->
+        <div class="page result-page hidden" id="resultPage">
+            <div class="result-container">
+                <div class="diary-entry">
+                    <h2 id="resultEventName"></h2>
+                    <p class="result-dates" id="resultDates"></p>
+                    <div class="result-divider"></div>
+                    
+                    <p id="resultStory" class="result-story"></p>
+                    
+                    <div class="photos-gallery">
+                        <img id="resultPhoto1" class="gallery-photo" alt="사진">
+                        <img id="resultPhoto2" class="gallery-photo" alt="사진">
+                        <img id="resultPhoto3" class="gallery-photo" alt="사진">
+                    </div>
+                </div>
+
+                <div class="result-buttons">
+                    <button class="btn-edit" onclick="editEntry()">다시 수정하기 ✏️</button>
+                    <button class="btn-new" onclick="newEntry()">새 행사 추가 ➕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
